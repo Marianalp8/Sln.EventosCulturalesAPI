@@ -1,0 +1,38 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Crear Evento</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+    <h2>Crear Evento</h2>
+
+    <input type="text" id="nombre" placeholder="Nombre del evento">
+<textarea id="descripcion" placeholder="Descripción"></textarea>
+
+    <label>Municipio</label>
+    <select id="municipio"></select>
+
+    <label>Capacidad</label>
+    <input type="number" id="capacidad" placeholder="Capacidad">
+    <label>
+        <input type="checkbox" id="ilimitado"> Capacidad ilimitada
+    </label>
+
+    <label>¿Evento con costo?</label>
+    <select id="tienePrecio" onchange="togglePrecio()">
+        <option value="false">No</option>
+        <option value="true">Sí</option>
+    </select>
+
+    <input type="number" id="precio" placeholder="Precio" disabled>
+
+    <button onclick="crearEvento()">Crear</button>
+
+    <button onclick="location.href='dashboard.html'">Volver</button>
+
+    <script src="../js/eventos.js"></script>
+</body>
+</html>

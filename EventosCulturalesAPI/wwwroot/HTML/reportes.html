@@ -1,0 +1,35 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reporte</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <script src="js/guard.js"></script>
+
+    <h2>Reporte de Eventos</h2>
+    <div id="listaReportes"></div>
+
+    <script src="js/api.js"></script>
+    <script>
+const u = JSON.parse(sessionStorage.getItem("usuario"));
+if (u.rol !== "Organizador") location.href = "home.html";
+
+apiReporteOrganizador(u.id).then(data => {
+    const cont = document.getElementById("listaReportes");
+    data.forEach(r => {
+        cont.innerHTML += `
+            <div class="card">
+                <h4>${r.evento}</h4>
+                <p>Reservas: ${r.reservas}</p>
+                <p>Ingresos: $${r.ingresos}</p>
+            </div>
+        `;
+    });
+});
+    </script>
+
+</body>
+</html>

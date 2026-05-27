@@ -1,0 +1,35 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mis Reservas</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <script src="js/guard.js"></script>
+
+    <h2>Mis Reservas</h2>
+    <div id="listaReservas"></div>
+
+    <button onclick="window.location='home.html'">Volver</button>
+
+    <script src="js/api.js"></script>
+    <script>
+const u = JSON.parse(sessionStorage.getItem("usuario"));
+
+apiReservasUsuario(u.id).then(reservas => {
+    const cont = document.getElementById("listaReservas");
+    reservas.forEach(r => {
+        cont.innerHTML += `
+            <div class="card">
+                <h4>${r.evento}</h4>
+                <p>${r.municipio}</p>
+            </div>
+        `;
+    });
+});
+    </script>
+
+</body>
+</html>

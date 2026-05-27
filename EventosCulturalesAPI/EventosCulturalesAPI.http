@@ -1,0 +1,6 @@
+@EventosCulturalesAPI_HostAddress = http://localhost:5194
+
+GET {{EventosCulturalesAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
